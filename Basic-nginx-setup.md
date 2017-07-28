@@ -16,3 +16,64 @@ sudo apt-get update
 sudo apt-get install -y nginx-extras passenger
 # => Install Passenger + Nginx
 ```
+
+### Global setting
+
+inside /etc/nginx/nginx.conf, paste the content below:
+
+```
+user www-data;
+worker_processes auto;
+pid /run/nginx.pid;
+
+events {
+        worker_connections  768;
+}
+
+http {
+    access_log /var/log/nginx/access.log;
+    error_log /var/log/nginx/error.log;
+    passenger_debug_log_file /var/log/passenger.log;
+
+    include /etc/nginx/passenger.conf;
+    include /etc/nginx/conf.d/*.conf;
+    include /etc/nginx/sites-enabled/*;
+}
+```
+
+### HTTP server setting
+
+inside /etc/nginx/sites-enabled, paste the content below:
+
+```
+server {
+  listen 80;
+  server_name default _;
+  root /var/www/my-app/current/public;
+  client_max_body_size  10M;
+
+  location / {
+    passenger_enabled on;
+    rails_env production;
+  }
+
+  location ~ \.(js|css|png|jpg|jpeg|gif|ico|html)$ {
+    expires max;
+    gzip_static on;
+    add_header Cache-Control public;
+    break;
+  }
+
+  location ^~ /assets/ {
+    gzip_static on;
+    expires max;
+    add_header Cache-Control public;
+  }
+
+  # Drop requests to non-rails requests
+  location ~ \.(aspx|php|jsp|cgi|asp) {
+    return 410;
+   }
+}
+```
+
