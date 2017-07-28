@@ -1,6 +1,10 @@
 # Basic nginx setup and configure with passenger.
 
 ### Installation 
+```
+sudo apt-get install libpcre3 libpcre3-dev
+# => Nginx regex syntax recognition
+```
 
 ```
 sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 561F9B9CAC40B2F7
