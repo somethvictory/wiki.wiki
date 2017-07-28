@@ -1,3 +1,5 @@
+
+```
 user www-data;
 worker_processes auto;
 pid /run/nginx.pid;
@@ -15,3 +17,4 @@ http {
     include /etc/nginx/conf.d/*.conf;
     include /etc/nginx/sites-enabled/*;
 }
+```
