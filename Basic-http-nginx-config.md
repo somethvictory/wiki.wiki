@@ -2,7 +2,7 @@
 server {
   listen 80;
   server_name default _;
-  root /var/www/estatedraw-v2/current/public;
+  root /var/www/my-app/current/public;
   client_max_body_size  10M;
 
   location / {
